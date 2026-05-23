@@ -1,6 +1,6 @@
 // components/solaris/SolarisLayout.jsx
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { FiMenu, FiX, FiPlayCircle } from "react-icons/fi";
@@ -8,23 +8,18 @@ import Navbar from "../Navbar";
 import Footer from "../Footer";
 import { solarisLessons } from "./SolarisLessons";
 
+const normalize = (s) => (s ? s.toLowerCase().replace(/\/$/, "") : null);
+
 const SolarisLayout = ({ children, activeSlug }) => {
   const router = useRouter();
 
-  const currentSlugFromRoute = router.query.lessonSlug || null;
+  // ✅ ONLY RELIABLE SOURCE (Next.js dynamic route)
+  const routeSlug = router.query.lessonSlug;
 
-  // For static pages like /course/solaris/introduction-to-solaris
-  let pathSlug = null;
-  if (typeof router.asPath === "string") {
-    if (router.asPath.startsWith("/course/solaris/")) {
-      pathSlug = router.asPath.replace("/course/solaris/", "").split("?")[0];
-      if (pathSlug === "") pathSlug = null;
-    }
-  }
+  // fallback only if activeSlug passed manually
+  const currentSlug = normalize(activeSlug || routeSlug);
 
-  const currentSlug = activeSlug || currentSlugFromRoute || pathSlug;
-  const isOverviewRoute =
-    router.pathname === "/course/solaris" || (!currentSlug && pathSlug === null);
+  const isOverviewRoute = router.pathname === "/course/solaris";
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const handleCloseSidebar = () => setSidebarOpen(false);
@@ -57,6 +52,7 @@ const SolarisLayout = ({ children, activeSlug }) => {
                 {solarisLessons.length} topics
               </p>
             </div>
+
             <button
               onClick={handleCloseSidebar}
               className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-slate-300 md:hidden"
@@ -66,14 +62,17 @@ const SolarisLayout = ({ children, activeSlug }) => {
             </button>
           </div>
 
+          {/* NAVIGATION */}
           <nav className="space-y-1 text-xs pb-4">
             {solarisLessons.map((lesson) => {
+              const lessonSlug = normalize(lesson.slug);
+
               const href = lesson.slug
                 ? `/course/solaris/${lesson.slug}`
                 : "/course/solaris";
 
               const isActive = lesson.slug
-                ? currentSlug === lesson.slug
+                ? lessonSlug === currentSlug
                 : isOverviewRoute;
 
               return (
@@ -82,17 +81,18 @@ const SolarisLayout = ({ children, activeSlug }) => {
                   href={href}
                   onClick={handleCloseSidebar}
                   className={`flex w-full items-center gap-2 rounded-2xl px-2.5 py-2 text-left transition
-                  ${
-                    isActive
-                      ? "bg-sky-200 from-sky-400 via-fuchsia-400 to-emerald-400 ring-1 ring-sky-500 dark:bg-slate-500"
-                      : "bg-sky-100 from-sky-400 via-fuchsia-400 to-emerald-400 ring-1 ring-sky-500 dark:bg-slate-800 "
-                  }`}
+                    ${
+                      isActive
+                        ? "bg-sky-200 ring-1 ring-sky-500 dark:bg-slate-600"
+                        : "bg-sky-100 dark:bg-slate-800"
+                    }`}
                 >
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-900/80 text-[13px]">
                     <FiPlayCircle
                       className={isActive ? "text-sky-300" : "text-slate-400"}
                     />
                   </span>
+
                   <span className="text-[11px] leading-snug">
                     {lesson.title}
                   </span>
@@ -104,7 +104,7 @@ const SolarisLayout = ({ children, activeSlug }) => {
 
         {/* MAIN CONTENT */}
         <section className="ml-0 flex-1 md:ml-2">
-          {/* Mobile top bar with hamburger */}
+          {/* Mobile top bar */}
           <div className="mb-4 flex items-center justify-between md:hidden">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -113,11 +113,13 @@ const SolarisLayout = ({ children, activeSlug }) => {
             >
               <FiMenu />
             </button>
+
             <p className="text-xs text-slate-400">
               Solaris ·{" "}
               {currentSlug
-                ? solarisLessons.find((l) => l.slug === currentSlug)?.title ??
-                  "Lesson"
+                ? solarisLessons.find(
+                    (l) => normalize(l.slug) === currentSlug
+                  )?.title ?? "Lesson"
                 : "Overview"}
             </p>
           </div>

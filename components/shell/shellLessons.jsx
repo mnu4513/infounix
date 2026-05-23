@@ -1,7 +1,6 @@
 // components/shell/shellLessons.js
 
-export const ShellLessons = [
-  {
+const ShellLessons = [{
     id: "shell-intro",
     slug: "shell-intro",
     title: "Introduction to Shell Scripting",
@@ -208,3 +207,5 @@ export const ShellLessons = [
     videoUrl: "https://www.youtube.com/embed/YOUR_INTRO_VIDEO_ID",
   }  
 ];
+
+export default ShellLessons;

@@ -343,5 +343,5 @@ export const solarisLessons = [
     title: "Interview Preparation",
     short: "Top Solaris interview questions. L1 L2 L3 scenarios. Banking project examples. Resume guidance.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
+  }
 ];

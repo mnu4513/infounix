@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { FiClock, FiCalendar, FiArrowRight } from "react-icons/fi";
 
 import ShellLayout from "../../../components/shell/ShellLayout";
-import { ShellLessons } from "../../../components/shell/ShellLessons";
 import FeatureCard from "../../../components/solaris/FeatureCard";
 import BulletCard from "../../../components/solaris/BulletCard";
 import TerminalOutput from "../../../components/TerminalOutput";

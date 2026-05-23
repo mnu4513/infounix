@@ -9,7 +9,7 @@ import {
 } from "react-icons/fi";
 
 import ShellLayout from "../../../components/shell/ShellLayout";
-import { ShellLessons } from "../../../components/shell/ShellLessons";
+import ShellLessons from "../../../components/shell/ShellLessons";
 import FeatureCard from "../../../components/solaris/FeatureCard";
 import BulletCard from "../../../components/solaris/BulletCard";
 import TerminalOutput from "../../../components/TerminalOutput";
