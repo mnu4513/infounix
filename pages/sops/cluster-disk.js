@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import TerminalOutput from "../../../components/TerminalOutput";
+import TerminalOutput from "../../components/TerminalOutput";
 
 export default function DiskReplacementSOP() {
   return (
