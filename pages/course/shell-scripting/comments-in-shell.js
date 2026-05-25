@@ -47,11 +47,11 @@ echo "Hello World"`,
     title: "Multi-line Comment (Using : << )",
     description:
       "Shell does not have real multi-line comments, but this is a common workaround.",
-    content: `: << 'COMMENT'
+    content: `<< comment
 This is a multi-line comment.
 Nothing inside this block will be executed.
 You can write multiple lines here.
-COMMENT`,
+comment`,
   },
   {
     id: "comment-block",

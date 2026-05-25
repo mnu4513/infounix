@@ -6,6 +6,7 @@ import {
   FiCheckCircle,
   FiAlertTriangle,
   FiArrowRight,
+  FiCode,
 } from "react-icons/fi";
 
 import ShellLayout from "../../../components/shell/ShellLayout";
@@ -78,6 +79,45 @@ else
   echo "Access Denied"
 fi`,
   },
+  {
+    id: "file-check",
+    title: "File Check Example",
+    description:
+      "Check whether a file exists.",
+    content: `file="test.txt"
+
+if [ -f "$file" ]; then
+  echo "File exists"
+else
+  echo "File not found"
+fi`,
+  },
+];
+
+/* ---------------- COMPARISON OPERATORS ---------------- */
+
+const numericOperators = [
+  ["-eq", "Equal to"],
+  ["-ne", "Not equal to"],
+  ["-gt", "Greater than"],
+  ["-lt", "Less than"],
+  ["-ge", "Greater than or equal to"],
+  ["-le", "Less than or equal to"],
+];
+
+const stringOperators = [
+  ["=", "Strings are equal"],
+  ["!=", "Strings are not equal"],
+  ["-z", "String is empty"],
+  ["-n", "String is not empty"],
+];
+
+const fileOperators = [
+  ["-f", "Check if file exists"],
+  ["-d", "Check if directory exists"],
+  ["-r", "Check read permission"],
+  ["-w", "Check write permission"],
+  ["-x", "Check execute permission"],
 ];
 
 export default function ConditionalStatementsPage() {
@@ -88,13 +128,15 @@ export default function ConditionalStatementsPage() {
     <>
       <Head>
         <title>
-          {lesson.title || "Conditional Statements in Shell Scripting"} | Shell Scripting | InfoUnix
+          {lesson.title || "Conditional Statements in Shell Scripting"} | Shell
+          Scripting | InfoUnix
         </title>
+
         <meta
           name="description"
           content={
             lesson.short ||
-            "Learn conditional statements in shell scripting including if, elif, else with real examples."
+            "Learn conditional statements in shell scripting including if, elif, else, comparison operators, and real examples."
           }
         />
       </Head>
@@ -110,14 +152,17 @@ export default function ConditionalStatementsPage() {
           <p className="text-xs uppercase tracking-[0.25em] text-slate-400">
             Shell Scripting · Lesson 8
           </p>
+
           <h1 className="mt-1 text-2xl font-semibold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent md:text-3xl">
             {lesson.title || "Conditional Statements"}
           </h1>
+
           {lesson.short && (
             <p className="mt-1 max-w-2xl text-sm dark:text-slate-300">
               {lesson.short}
             </p>
           )}
+
           <div className="mt-3 h-px w-full bg-gradient-to-r from-[#22c55e] via-slate-700 to-transparent" />
         </motion.header>
 
@@ -160,10 +205,18 @@ export default function ConditionalStatementsPage() {
             <h2 className="text-base font-semibold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">
               What is a Conditional Statement?
             </h2>
+
             <p>
               Conditional statements allow a script to make decisions based on
-              conditions. The script executes different blocks of code depending
-              on whether a condition is true or false.
+              conditions. Different blocks of code execute depending on whether
+              a condition is true or false.
+            </p>
+
+            <p>
+              In shell scripting, conditions are commonly written using
+              <code className="mx-1">if</code>,
+              <code className="mx-1">elif</code>, and
+              <code className="mx-1">else</code>.
             </p>
           </section>
 
@@ -172,21 +225,24 @@ export default function ConditionalStatementsPage() {
             <h2 className="text-base font-semibold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">
               Why Use Conditional Statements?
             </h2>
+
             <div className="grid gap-4 md:grid-cols-3">
               <FeatureCard
                 icon={<FiGitBranch className="text-lg" />}
                 title="Decision Making"
-                text="Control the flow of execution based on conditions."
+                text="Control script flow based on conditions."
               />
+
               <FeatureCard
                 icon={<FiCheckCircle className="text-lg" />}
                 title="Automation"
-                text="Scripts can respond differently based on inputs."
+                text="Scripts respond dynamically to user input and data."
               />
+
               <FeatureCard
                 icon={<FiAlertTriangle className="text-lg" />}
                 title="Error Handling"
-                text="Handle success and failure cases properly."
+                text="Handle success and failure conditions properly."
               />
             </div>
           </section>
@@ -196,6 +252,7 @@ export default function ConditionalStatementsPage() {
             <h2 className="text-base font-semibold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">
               Syntax of if, elif, else
             </h2>
+
             <TerminalOutput
               content={`if [ condition ]; then
   commands
@@ -210,6 +267,121 @@ fi`}
             />
           </section>
 
+          {/* COMPARISON OPERATORS */}
+          <section className="space-y-6">
+            <h2 className="text-base font-semibold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">
+              Comparison Operators
+            </h2>
+
+            {/* Numeric Operators */}
+            <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5">
+              <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-100">
+                <FiCode />
+                Numeric Comparison Operators
+              </h3>
+
+              <div className="overflow-hidden rounded-xl border border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-900 text-slate-300">
+                    <tr>
+                      <th className="px-4 py-3">Operator</th>
+                      <th className="px-4 py-3">Meaning</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {numericOperators.map(([operator, meaning]) => (
+                      <tr
+                        key={operator}
+                        className="border-t border-slate-800"
+                      >
+                        <td className="px-4 py-3 font-mono text-green-400">
+                          {operator}
+                        </td>
+
+                        <td className="px-4 py-3 text-slate-300">
+                          {meaning}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* String Operators */}
+            <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5">
+              <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-100">
+                <FiCode />
+                String Comparison Operators
+              </h3>
+
+              <div className="overflow-hidden rounded-xl border border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-900 text-slate-300">
+                    <tr>
+                      <th className="px-4 py-3">Operator</th>
+                      <th className="px-4 py-3">Meaning</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {stringOperators.map(([operator, meaning]) => (
+                      <tr
+                        key={operator}
+                        className="border-t border-slate-800"
+                      >
+                        <td className="px-4 py-3 font-mono text-pink-400">
+                          {operator}
+                        </td>
+
+                        <td className="px-4 py-3 text-slate-300">
+                          {meaning}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* File Operators */}
+            <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5">
+              <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-100">
+                <FiCode />
+                File Test Operators
+              </h3>
+
+              <div className="overflow-hidden rounded-xl border border-slate-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-900 text-slate-300">
+                    <tr>
+                      <th className="px-4 py-3">Operator</th>
+                      <th className="px-4 py-3">Meaning</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {fileOperators.map(([operator, meaning]) => (
+                      <tr
+                        key={operator}
+                        className="border-t border-slate-800"
+                      >
+                        <td className="px-4 py-3 font-mono text-cyan-400">
+                          {operator}
+                        </td>
+
+                        <td className="px-4 py-3 text-slate-300">
+                          {meaning}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
           {/* EXAMPLES */}
           <section className="space-y-5">
             <h2 className="text-base font-semibold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">
@@ -221,9 +393,11 @@ fi`}
                 <h3 className="text-sm font-semibold dark:text-slate-100">
                   {index + 1}. {item.title}
                 </h3>
+
                 <p className="text-xs dark:text-slate-300">
                   {item.description}
                 </p>
+
                 <TerminalOutput
                   content={item.content}
                   title="terminal — bash"
@@ -239,6 +413,7 @@ fi`}
             <h2 className="text-base font-semibold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">
               Best Practices
             </h2>
+
             <BulletCard
               heading="Follow These Rules"
               points={[
@@ -246,6 +421,8 @@ fi`}
                 "Use double quotes around variables.",
                 "Indent code for readability.",
                 "Use elif instead of multiple if statements.",
+                "Use meaningful conditions.",
+                "Test scripts with different inputs.",
               ]}
             />
           </section>
@@ -255,11 +432,15 @@ fi`}
             <h2 className="flex items-center gap-2 text-sm font-semibold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">
               Practice Task – Conditional Logic
             </h2>
+
             <ul className="mt-1 list-disc space-y-1 pl-5 text-[13px] dark:text-green-50">
               <li>Ask user for age and check eligibility.</li>
               <li>Check if a number is positive or negative.</li>
               <li>Check username and allow access.</li>
+              <li>Check whether a file exists.</li>
+              <li>Check if a string is empty.</li>
             </ul>
+
             <p className="mt-2 flex items-center gap-1 text-[12px] text-green-600">
               Next lesson: Loops (for, while, until)
               <FiArrowRight className="text-xs" />
