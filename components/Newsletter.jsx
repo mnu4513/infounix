@@ -68,7 +68,7 @@ const Newsletter = () => {
             <button type="submit" className="btn-primary w-full">
               <FiSend /> Send message
             </button>
-            <p className="text-center text-[11px] text-slate-500">Opens your email app with the message ready to send.</p>
+            <p className="text-center text-[11px] text-slate-500 dark:text-slate-400">Opens your email app with the message ready to send.</p>
           </form>
         </div>
       </div>

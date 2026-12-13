@@ -32,7 +32,7 @@ export const CourseCard = ({ course, index = 0 }) => (
     </div>
     <Link
       href={course.basePath}
-      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 after:absolute after:inset-0 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300"
+      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 after:absolute after:inset-0 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300"
     >
       Start course <FiArrowRight className="transition group-hover:translate-x-1" />
     </Link>

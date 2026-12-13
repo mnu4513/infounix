@@ -105,7 +105,7 @@ const Hero = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5 + i * 0.18 }}
-                  className={l.o ? l.color : "text-slate-500"}
+                  className={l.o ? l.color : "text-slate-400"}
                 >
                   {l.p ? (
                     <>
@@ -116,7 +116,7 @@ const Hero = () => {
                   )}
                 </motion.p>
               ))}
-              <p className="text-slate-500">
+              <p className="text-slate-400">
                 [root@node1 ~]# <span className="inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-slate-300" />
               </p>
             </div>

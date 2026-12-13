@@ -44,11 +44,11 @@ const BlogPreview = () => {
               <span className={`inline-flex w-fit items-center rounded-full bg-gradient-to-r ${course.accent} px-2.5 py-0.5 text-[11px] font-semibold text-white`}>
                 {course.shortName}
               </span>
-              <h3 className="mt-3 font-semibold text-slate-900 group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-300">
+              <h3 className="mt-3 font-semibold text-slate-900 group-hover:text-sky-700 dark:text-white dark:group-hover:text-sky-300">
                 <Link href={href} className="after:absolute after:inset-0">{lesson.title}</Link>
               </h3>
               <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{lesson.short}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sky-600 dark:text-sky-400">
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sky-700 dark:text-sky-400">
                 Read lesson <FiArrowRight className="transition group-hover:translate-x-1" />
               </span>
             </motion.article>

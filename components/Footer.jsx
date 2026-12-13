@@ -63,7 +63,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="border-t border-slate-200 dark:border-slate-800">
-        <p className="mx-auto max-w-7xl px-4 py-4 text-[12px] text-slate-500 md:px-6 lg:px-8">
+        <p className="mx-auto max-w-7xl px-4 py-4 text-[12px] text-slate-500 dark:text-slate-400 md:px-6 lg:px-8">
           © {new Date().getFullYear()} InfoUnix. Built by a Unix admin. Not affiliated with Oracle, Red Hat or Canonical.
         </p>
       </div>

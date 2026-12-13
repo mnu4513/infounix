@@ -51,7 +51,7 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:bg-sky-600 dark:text-slate-950 dark:hover:bg-sky-400;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400;
   }
 
   .btn-secondary {
@@ -59,7 +59,7 @@
   }
 
   .section-eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.25em] text-sky-600 dark:text-sky-400;
+    @apply text-xs font-semibold uppercase tracking-[0.25em] text-sky-700 dark:text-sky-400;
   }
 }
 
@@ -94,6 +94,27 @@
 .lesson-content h2[class~="text-gradient"] {
   font-size: 1.2rem;
   line-height: 1.4;
+}
+
+/* Light mode: the lesson heading gradients were designed for a dark
+   background (400 shades, about 2:1 contrast on white). Use deeper shades of
+   the same colours on light backgrounds. Dark mode is unchanged. */
+html:not(.dark) .lesson-content [class*="bg-clip-text"][class*="from-sky-400"],
+html:not(.dark) .lesson-content [class~="text-gradient"] {
+  background-image: linear-gradient(to right, #0284c7, #c026d3, #059669);
+}
+
+html:not(.dark) .lesson-content [class*="bg-clip-text"][class*="from-cyan-400"] {
+  background-image: linear-gradient(to right, #0891b2, #2563eb, #059669);
+}
+
+/* Light mode: small grey labels and green notes one shade darker. */
+html:not(.dark) .lesson-content [class~="uppercase"][class~="text-slate-400"] {
+  color: #64748b;
+}
+
+html:not(.dark) .lesson-content [class~="text-emerald-600"] {
+  color: #047857;
 }
 
 @media (prefers-reduced-motion: reduce) {

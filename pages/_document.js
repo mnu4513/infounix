@@ -8,7 +8,8 @@ export default class MyDocument extends Document {
       <Html lang="en" suppressHydrationWarning>
         <Head>
           <link rel="icon" href="/images/icon.png" />
-          <meta name="theme-color" content="#0b1120" />
+          <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+          <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020617" />
         </Head>
         <body>
           <Main />
