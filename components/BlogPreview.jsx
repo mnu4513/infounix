@@ -1,73 +1,56 @@
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
+import { COURSES } from "./common/courses";
+
+// Hand-picked lessons shown on the home page: [courseKey, lessonSlug]
+const PICKS = [
+  ["linux", "grep-command"],
+  ["solaris", "zfs-snapshot"],
+  ["shell", "for-loop"],
+  ["solaris", "ldoms-live-migration"],
+  ["linux", "user-management"],
+  ["ansible", "intro-to-ansible"],
+];
 
 const BlogPreview = () => {
-  // Later you can map real posts from an API / filesystem
-  const posts = [
-    {
-      tag: "Linux",
-      title: "Understanding systemctl & service management deeply",
-      time: "8 min read",
-    },
-    {
-      tag: "Solaris",
-      title: "Working with zones, LDOMs & SMF services",
-      time: "10 min read",
-    },
-    {
-      tag: "Shell Scripting",
-      title: "Building a reusable backup.sh script for configs",
-      time: "7 min read",
-    },
-  ];
+  const posts = PICKS.map(([key, slug]) => {
+    const course = COURSES[key];
+    const lesson = course.lessons.find((l) => l.slug === slug);
+    return lesson && { course, lesson, href: `${course.basePath}/${slug}` };
+  }).filter(Boolean);
 
   return (
-    <section
-      id="blog"
-      className="relative overflow-hidden bg-slate-200 text-gray-600 dark:text-red-100 pb-16 pt-10 dark:bg-slate-950"
-    >
-      <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
-        <div className="mb-6 flex items-center justify-between gap-4">
-          <div>
-            <h2 className="text-lg bg-gradient-to-r font-bold from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">
-              Latest from the blog
-            </h2>
-            <p className="text-xs text-slate-400 sm:text-sm">
-              Deep dives, troubleshooting notes and step-by-step guides.
-            </p>
-          </div>
-          <a
-            href="/"
-            className="inline-flex items-center gap-2 text-xs text-sky-300 hover:text-sky-200"
-          >
-            Browse all articles
-            <FiArrowRight />
-          </a>
+    <section id="blog" className="py-24">
+      <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <div className="mb-12">
+          <p className="section-eyebrow">Popular lessons</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">Jump straight in</h2>
+          <p className="mt-3 text-base text-slate-600 dark:text-slate-400">Deep dives, troubleshooting notes and step-by-step guides.</p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
-          {posts.map((post) => (
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map(({ course, lesson, href }, i) => (
             <motion.article
-              key={post.title}
-              whileHover={{ y: -6 }}
-              className="group flex flex-col justify-between rounded-3xl border border-slate-800 bg-slate-950/80 p-4 shadow-lg shadow-slate-950/80 backdrop-blur"
+              key={href}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ delay: (i % 3) * 0.08, duration: 0.4 }}
+              whileHover={{ y: -5 }}
+              className="card group relative flex flex-col p-5"
             >
-              <div>
-                <span className="inline-flex items-center rounded-full bg-slate-900/80 px-2 py-1 text-[10px] text-sky-300 ring-1 ring-sky-500/40">
-                  {post.tag}
-                </span>
-                <h3 className="mt-2 text-sm font-semibold text-slate-50 group-hover:text-sky-200">
-                  {post.title}
-                </h3>
-              </div>
-              <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400">
-                <span>{post.time}</span>
-                <span className="inline-flex items-center gap-1 text-sky-300 group-hover:text-sky-200">
-                  Read
-                  <FiArrowRight className="text-xs" />
-                </span>
-              </div>
+              <span className={`inline-flex w-fit items-center rounded-full bg-gradient-to-r ${course.accent} px-2.5 py-0.5 text-[11px] font-semibold text-white`}>
+                {course.shortName}
+              </span>
+              <h3 className="mt-3 font-semibold text-slate-900 group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-300">
+                <Link href={href} className="after:absolute after:inset-0">{lesson.title}</Link>
+              </h3>
+              <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{lesson.short}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sky-600 dark:text-sky-400">
+                Read lesson <FiArrowRight className="transition group-hover:translate-x-1" />
+              </span>
             </motion.article>
           ))}
         </div>

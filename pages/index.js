@@ -2,13 +2,12 @@ import React from "react";
 import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
-import Hero_1 from "../components/Hero_1";
 import Courses from "../components/Courses";
+import Features from "../components/Features";
 import BlogPreview from "../components/BlogPreview";
+import About from "../components/About";
 import Newsletter from "../components/Newsletter";
 import Footer from "../components/Footer";
-import { motion } from "framer-motion";
-import Image from "next/image";
 
 export default function HomePage() {
   return (
@@ -17,17 +16,20 @@ export default function HomePage() {
         <title>InfoUnix – Linux, Solaris & DevOps Tutorials</title>
         <meta
           name="description"
-          content="infounix.com – Practical Linux, Solaris, shell scripting and DevOps tutorials from a real Unix admin."
+          content="infounix.com – Practical Linux, Solaris, shell scripting and Ansible tutorials from a real Unix admin."
         />
       </Head>
 
-      <div className="min-h-screen bg-red-50 text-slate-50 antialiased dark:bg-slate-950 dark:text-white">
+      <div className="min-h-screen">
         <Navbar />
-        <Hero />
-        <Hero_1/>
-        <Courses />
-        <BlogPreview />
-        <Newsletter />
+        <main>
+          <Hero />
+          <Courses />
+          <Features />
+          <BlogPreview />
+          <About />
+          <Newsletter />
+        </main>
         <Footer />
       </div>
     </>

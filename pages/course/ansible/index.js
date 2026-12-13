@@ -3,6 +3,7 @@
 import React from "react";
 import Head from "next/head";
 import AnsibleLayout from "../../../components/ansible/AnsibleLayout";
+import CourseCurriculum from "../../../components/common/CourseCurriculum";
 
 export default function AnsibleOverviewPage() {
   return (
@@ -96,6 +97,7 @@ export default function AnsibleOverviewPage() {
           </section>
 
         </div>
+        <CourseCurriculum course="ansible" />
       </AnsibleLayout>
     </>
   );

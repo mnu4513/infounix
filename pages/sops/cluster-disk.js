@@ -1,9 +1,15 @@
 import { motion } from "framer-motion";
+import Head from "next/head";
 import TerminalOutput from "../../components/TerminalOutput";
+import PageShell from "../../components/common/PageShell";
 
 export default function DiskReplacementSOP() {
   return (
-    <div className="my-6 lg:max-w-5xl mx-auto px-4 text-gray-800 dark:text-gray-300 font-cambria">
+    <PageShell width="max-w-5xl">
+      <Head>
+        <title>Disk Replacement for Kernel Zone under Solaris Cluster | SOP | InfoUnix</title>
+      </Head>
+    <div className="text-gray-800 dark:text-gray-300">
       {/* Header */}
       <header className="text-center mb-10">
         <p className="text-xs uppercase tracking-[0.25em] text-gray-500 dark:text-gray-400">
@@ -478,5 +484,6 @@ zonecfg:yvks0430> commit`}
         </section>
       </div>
     </div>
+    </PageShell>
   );
 }

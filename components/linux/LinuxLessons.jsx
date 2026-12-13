@@ -1,414 +1,224 @@
-// components/linux/linuxLessons.js
+// components/linux/LinuxLessons.jsx
+//
+// Add the YouTube embed URL (https://www.youtube.com/embed/<id>) to a lesson's
+// videoUrl to show its video. Lessons without one show a "coming soon" panel.
 
 export const linuxLessons = [
   {
     id: "introduction-to-linux",
     slug: "introduction-to-linux",
     title: "Introduction to Linux",
-    short: "Complete introduction to Linux operating system. Understand architecture, enterprise use cases and kernel importance. Overview of file systems, package management and shell scripting. Perfect starting point for Linux administrators.",
+    short: "Complete introduction to the Linux operating system. Understand its architecture, the kernel, distributions and enterprise use cases. The perfect starting point for Linux administrators.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
-
   {
     id: "installation-and-setup",
     slug: "installation-and-setup",
     title: "Installation and Setup",
-    short: "Step by step Linux installation on VMware and physical servers. Post installation tasks like hostname, network and user configuration. Understanding package repository basics. First boot and system hardening checklist.",
+    short: "Step by step Linux installation on VMware and physical servers. Post-installation tasks like hostname, network and user configuration, and your first boot checklist.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
-
   {
     id: "basic-commands",
     slug: "basic-commands",
     title: "Basic Commands",
-    short: "Daily use Solaris terminal commands for system administrators. File operations, navigation and system information commands. Difference between Linux and Solaris behavior. Practical production examples.",
+    short: "Daily-use Linux terminal commands for system administrators. Navigation, file operations and system information commands with practical production examples.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
-
   {
     id: "file-hierarchy-structure",
     slug: "file-hierarchy-structure",
     title: "File Hierarchy Structure",
-    short: "Understand the Linux file system structure. Key directories and their purposes. Navigation and file operations in the Linux environment.",
+    short: "Understand the Linux filesystem hierarchy. Key directories like /etc, /var, /home and /usr and what each one is used for.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
   {
     id: "data-creation-rules",
     slug: "data-creation-rules",
     title: "Data Creation Rules",
-    short: "Understand the rules and best practices for creating and managing data in Linux environments. File permissions, ownership, and security considerations.",
+    short: "Where users can and cannot create data in Linux. Private and public locations, default OS data versus customized data, and permission-based access.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
   {
     id: "time-date",
     slug: "time-date",
     title: "Time and Date",
-    short: "Manage time and date settings in Linux. Synchronize with NTP servers. Understand timezone configurations. Troubleshoot time-related issues.",
+    short: "Manage time and date settings in Linux. Synchronize with NTP servers, configure timezones and troubleshoot time-related issues.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
-    {
+  {
     id: "files-and-directories",
     slug: "files-and-directories",
     title: "Files and Directories",
-    short: "Linux filesystem structure and navigation. Permissions, ownership and ACL concepts. Copy, move and delete operations. Important system directories explained.",
+    short: "Create, list and remove files and directories. Nested directories, multiple files at once and safe deletion practices.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
-   {
+  {
     id: "copy-move-data",
     slug: "copy-move-data",
     title: "Copy and Move Data",
-    short: "Learn how to copy and move files and directories in Linux. Understanding the cp and mv commands with various options.",
+    short: "Copy and move files and directories in Linux using cp and mv with their most useful options.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
   {
     id: "symbols",
     slug: "symbols",
-    title: "Symbols",
-    short: "Understand symbolic links and hard links in Linux. Create and manage symlinks. Difference between soft and hard links. Practical use cases.",
+    title: "Shell Symbols",
+    short: "Special shell symbols every admin uses daily: ; && || | > >> & and more, with practical command-line examples.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
   {
     id: "grep-command",
     slug: "grep-command",
     title: "Grep Command",
-    short: "Master the grep command for searching text in Linux. Regular expressions and advanced usage. Practical examples for log analysis and troubleshooting.",
+    short: "Master grep for searching text in Linux. Regular expressions, egrep and fgrep, with practical examples for log analysis and troubleshooting.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
   {
     id: "head-tail-sed",
     slug: "head-tail-sed",
     title: "Head, Tail, and Sed Commands",
-    short: "Master the head, tail, and sed commands for text manipulation in Linux. Practical examples for log analysis and file processing.",
+    short: "Master head, tail and sed for text manipulation in Linux. Practical examples for log analysis and file processing.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
   {
     id: "locate-find",
     slug: "locate-find",
     title: "Locate and Find Commands",
-    short: "Master the locate and find commands for searching files in Linux. Practical examples for efficient file discovery.",
+    short: "Search for files using locate and find. Filter by name, size, owner and time, and run actions on the results.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
   {
     id: "vi-editor",
     slug: "vi-editor",
     title: "VI Editor",
-    short: "Master vi editor for configuration editing. Search, replace and navigation tips. Editing system files safely. Must have skill for Unix admins.",
+    short: "Master the vi editor for configuration editing. Modes, navigation, search and replace, and editing system files safely.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
-
-
-
   {
     id: "user-management",
     slug: "user-management",
     title: "User Management",
-    short: "Create and manage users in Linux securely. Password policies and profiles. Understanding RBAC and role based access. Real world administration scenarios.",
+    short: "Create and manage users in Linux securely. useradd, usermod, passwd, password ageing policies and real-world administration scenarios.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
-
   {
     id: "group-management",
     slug: "group-management",
     title: "Group Management",
-    short: "Manage local groups and permissions in Linux. Add and modify groups with commands. User membership control. Enterprise security best practices.",
+    short: "Manage local groups in Linux. Primary and secondary groups, groupadd, gpasswd and controlling user membership.",
     videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
   },
-
-
-
-  {
-    id: "vi-editor",
-    slug: "vi-editor",
-    title: "VI Editor",
-    short: "Master vi editor for configuration editing. Search, replace and navigation tips. Editing system files safely. Must have skill for Unix admins.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "ssh",
-    slug: "ssh",
-    title: "SSH",
-    short: "Secure remote login using SSH in Linux. Key based authentication setup. Troubleshoot SSH connectivity. Production security hardening.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
   {
     id: "super-user",
     slug: "super-user",
-    title: "Super User",
-    short: "Root and sudo privilege management. RBAC concepts in Solaris. Secure administration methods. Audit and compliance controls.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+    title: "Super User and sudo",
+    short: "Root versus sudo privilege management. Configure /etc/sudoers safely with visudo, grant limited command access and audit privileged actions.",
+    videoUrl: "",
   },
-
+  {
+    id: "link",
+    slug: "link",
+    title: "Hard Links and Soft Links",
+    short: "Understand inodes, hard links and symbolic links. Create and manage links, spot the differences and fix broken links.",
+    videoUrl: "",
+  },
+  {
+    id: "archive",
+    slug: "archive",
+    title: "Archive and Compression",
+    short: "Create and extract archives with tar. Compress with gzip, bzip2 and xz, and build simple backup and restore routines.",
+    videoUrl: "",
+  },
   {
     id: "process-management",
     slug: "process-management",
     title: "Process Management",
-    short: "Monitor processes using ps and prstat. Kill and priority handling. Troubleshoot high CPU usage. Real production scenarios.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+    short: "Monitor processes with ps, top and pgrep. Send signals with kill, change priority with nice and renice, and handle background jobs.",
+    videoUrl: "",
   },
-
   {
     id: "service-management",
     slug: "service-management",
-    title: "Service Management",
-    short: "SMF service management in Solaris 11. svcs and svcadm commands. Create custom services. Troubleshoot service failures.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+    title: "Service Management with systemd",
+    short: "Manage services with systemctl. Start, stop, enable and inspect units, read logs with journalctl and troubleshoot failed services.",
+    videoUrl: "",
   },
-
   {
-    id: "system-monitoring",
-    slug: "system-monitoring",
-    title: "System Monitoring",
-    short: "Monitor CPU, memory and disk in Solaris. Performance tools overview. Identify bottlenecks. Log file analysis.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+    id: "run-level",
+    slug: "run-level",
+    title: "Run Levels and systemd Targets",
+    short: "From SysV run levels to systemd targets. Check and change the default target, and boot into rescue or emergency mode.",
+    videoUrl: "",
   },
-
   {
-    id: "archive",
-    slug: "archive",
-    title: "Archive",
-    short: "Create tar and cpio archives. Backup and restore methods. Compression utilities. Admin level examples.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+    id: "boot-phase",
+    slug: "boot-phase",
+    title: "Linux Boot Process",
+    short: "The Linux boot sequence from firmware to GRUB2, kernel, initramfs and systemd. Troubleshoot boot problems and reset a lost root password.",
+    videoUrl: "",
   },
-
   {
-    id: "link",
-    slug: "link",
-    title: "Link",
-    short: "Hard and soft link concepts in Solaris. inode behavior explained. Practical use cases. Troubleshoot broken links.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+    id: "ssh",
+    slug: "ssh",
+    title: "SSH",
+    short: "Secure remote login with SSH. Key-based authentication, scp and rsync file transfer, sshd hardening and connection troubleshooting.",
+    videoUrl: "",
   },
-
   {
     id: "network-configuration",
     slug: "network-configuration",
     title: "Network Configuration",
-    short: "Configure IP and routing in Solaris. netadm and dladm usage. DNS configuration. Network troubleshooting steps.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+    short: "Configure IP addresses, gateways and DNS with nmcli and ip. Set the hostname, test connectivity and troubleshoot network issues.",
+    videoUrl: "",
   },
-
   {
     id: "storage-basics",
     slug: "storage-basics",
-    title: "Storage Basics in Solaris",
-    short: "Understand disks, slices and device naming. VTOC and EFI labels. Using format utility. Preparing disks for ZFS.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+    title: "Disks, Partitions and LVM",
+    short: "Identify disks with lsblk, partition with fdisk and parted, create filesystems, mount persistently with /etc/fstab and manage LVM volumes.",
+    videoUrl: "",
   },
-
-  {
-    id: "zpool",
-    slug: "zpool",
-    title: "ZPOOL – Pool Management in Solaris",
-    short: "Create and manage ZFS pools. Mirror and RAIDZ concepts. Import export pools. Scrub and repair operations.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "zfs",
-    slug: "zfs",
-    title: "ZFS Filesystem & Dataset Management",
-    short: "Create and tune ZFS datasets. Properties and mountpoints. Quota and reservation overview. Enterprise best practice.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "zfs-quota-reservation",
-    slug: "zfs-quota-reservation",
-    title: "ZFS Quota & Reservation",
-    short: "Control space using quota and reservation. Monitor usage. User limits configuration. Troubleshoot full filesystem.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "zfs-snapshot",
-    slug: "zfs-snapshot",
-    title: "ZFS Snapshot",
-    short: "Create snapshots and rollbacks. Clone datasets. Backup using snapshots. Recover deleted files easily.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
   {
     id: "swap",
     slug: "swap",
-    title: "Swap",
-    short: "Swap configuration in Solaris. Add remove swap devices. Monitor memory pressure. Performance tuning.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+    title: "Swap Space",
+    short: "Check, add and remove swap using partitions or swap files. Make swap persistent and tune swappiness for your workload.",
+    videoUrl: "",
   },
-
   {
     id: "nfs",
     slug: "nfs",
-    title: "NFS",
-    short: "Configure NFS server client. Share ZFS via network. Permission model. Troubleshoot mount issues.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+    title: "NFS Server and Client",
+    short: "Share directories over the network with NFS. Configure /etc/exports, mount shares on clients and troubleshoot permission and mount issues.",
+    videoUrl: "",
   },
-
   {
     id: "patch-management",
     slug: "patch-management",
-    title: "Patch Management",
-    short: "IPS patching in Solaris 11. Update strategy. Repository handling. Pre and post validation.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "patch-rollback-troubleshooting",
-    slug: "patch-rollback-troubleshooting",
-    title: "Patch Rollback & Troubleshooting in Solaris 11",
-    short: "Handle patch failure using Boot Environments. Recover non booting systems. OBP recovery. Real incident steps.",
+    title: "Package and Patch Management",
+    short: "Install, update and remove software with dnf and rpm. Manage repositories, apply security updates and roll back a bad update.",
     videoUrl: "",
   },
-
-  {
-    id: "pre-post-check",
-    slug: "pre-post-check",
-    title: "Pre Post Check",
-    short: "Server health check before and after reboot. Application validation. Banking domain checklist. Change management steps.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "zones",
-    slug: "zones",
-    title: "Zones",
-    short: "Solaris zones virtualization. Create local zones. Resource control. Network configuration in zones.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "kernel-zones-migration-clone",
-    slug: "kernel-zones-migration-clone",
-    title: "Kernel Zones – Clone, Detach/Attach & Migration",
-    short: "Clone kernel zones safely. Move between hosts using detach attach. Understand migration basics. Production scenarios.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "zones-troubleshooting",
-    slug: "zones-troubleshooting",
-    title: "Zones Troubleshooting in Solaris",
-    short: "Fix zone install and boot problems. zlogin issues. Resource errors. SMF troubleshooting in zones.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "ldoms-overview",
-    slug: "ldoms-overview",
-    title: "Oracle VM for SPARC (LDOMs) – Concepts & Architecture",
-    short: "Understand LDoms architecture. Control service guest domains. SPARC hypervisor basics. Enterprise design.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "ldoms-primary-setup",
-    slug: "ldoms-primary-setup",
-    title: "LDOMs – Install LDoms Manager & Configure Primary Domain",
-    short: "Install LDoms manager packages. Configure primary domain. Real command outputs. Post setup validation.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "ldoms-guest-creation",
-    slug: "ldoms-guest-creation",
-    title: "LDOMs – Creating Guest Domains",
-    short: "Create guest LDOM with CPU memory. Add vnets and disks. Install Solaris in guest. First boot steps.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "ldoms-io-domain",
-    slug: "ldoms-io-domain",
-    title: "LDOMs – Configuring I/O & Service Domains",
-    short: "Configure IO domains. Provide virtual disk and network. Service domain concepts. Production design.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "ldoms-dynamic-resources",
-    slug: "ldoms-dynamic-resources",
-    title: "LDOMs – Dynamic Resource Management",
-    short: "Add remove CPU and memory online. Dynamic reconfiguration. ldm commands. Capacity planning.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "ldoms-live-migration",
-    slug: "ldoms-live-migration",
-    title: "LDOMs – Live Migration of Guest Domains",
-    short: "Migrate guest between SPARC servers. Minimal downtime. Pre requirements. Troubleshooting migration.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "ldoms-iso-sharing",
-    slug: "ldoms-iso-sharing",
-    title: "LDOMs – Sharing ISO Images to Multiple Guests",
-    short: "Share ISO read only to guests. Virtual disk service. Installation media management. Best practice.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "ldoms-backup-restore",
-    slug: "ldoms-backup-restore",
-    title: "LDOMs – Backup & Restore of Domain Configurations",
-    short: "Backup LDOM config. Restore after failure. ZFS based recovery. Real admin steps.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "ldoms-cleanup",
-    slug: "ldoms-cleanup",
-    title: "LDOMs – Removing Domains & Virtual Services",
-    short: "Clean remove guest domains. Delete vdisks and vnets. Resource cleanup. Safety checks.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
   {
     id: "cronjob",
     slug: "cronjob",
-    title: "Cronjob",
-    short: "Automate tasks using crontab. Log rotation jobs. Monitoring scripts. Troubleshoot cron failure.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+    title: "Cron Jobs and Scheduling",
+    short: "Automate tasks with crontab and at. Understand the cron time format, system cron directories, logging and why cron jobs fail.",
+    videoUrl: "",
   },
-
   {
-    id: "run-level",
-    slug: "run-level",
-    title: "Run Level",
-    short: "Solaris run levels and milestones. Change system state. Maintenance mode. Reboot planning.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
+    id: "system-monitoring",
+    slug: "system-monitoring",
+    title: "System Monitoring",
+    short: "Monitor CPU, memory, disk and I/O with top, free, df, du, vmstat and iostat. Read logs and identify performance bottlenecks.",
+    videoUrl: "",
   },
-
-  {
-    id: "boot-phase",
-    slug: "boot-phase",
-    title: "Boot Phase",
-    short: "Solaris boot sequence from OBP to SMF. Troubleshoot boot hang. Single user recovery steps.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "ilom-sanpshot",
-    slug: "ilom-sanpshot",
-    title: "ILOM Snapshot",
-    short: "Collect ILOM snapshot via UI and CLI. Hardware diagnostics. Upload logs to Oracle support. SPARC health check.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
-  {
-    id: "explorer",
-    slug: "explorer",
-    title: "Explorer",
-    short: "Generate explorer logs for SR. System inventory collection. Analyze configuration. Support best practice.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  },
-
   {
     id: "interview-prep",
     slug: "interview-prep",
-    title: "Interview Preparation",
-    short: "Top Solaris interview questions. L1 L2 L3 scenarios. Banking project examples. Resume guidance.",
-    videoUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
-  }
+    title: "Linux Interview Preparation",
+    short: "Most-asked Linux admin interview questions with clear answers. L1, L2 and L3 troubleshooting scenarios you are likely to face.",
+    videoUrl: "",
+  },
 ];

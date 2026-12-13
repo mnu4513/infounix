@@ -3,6 +3,7 @@
 import React from "react";
 import Head from "next/head";
 import ShellLayout from "../../../components/shell/ShellLayout";
+import CourseCurriculum from "../../../components/common/CourseCurriculum";
 
 export default function ShellOverviewPage() {
   return (
@@ -11,93 +12,66 @@ export default function ShellOverviewPage() {
         <title>Shell Scripting Course | InfoUnix</title>
         <meta
           name="description"
-          content="Learn essential skills and techniques for efficiently managing Solaris 11 systems with this Shell Scripting Course."
+          content="Learn Bash shell scripting from scratch: variables, conditions, loops, functions, error handling, cron scheduling and real admin automation scripts."
         />
       </Head>
 
       <ShellLayout>
         <header className="mb-6">
-          <h1 className="text-2xl font-semibold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent md:text-3xl">
-            Shell Scripting Course
-          </h1>
-          <p className="mt-1 text-sm dark:text-slate-300">
-            (Shell Scripting Course for Beginners)
-          </p>
-          <hr className="mt-3 border-slate-800" />
+          <p className="section-eyebrow">Course overview</p>
+          <h1 className="text-gradient mt-1 text-2xl font-bold md:text-3xl">Shell Scripting Course</h1>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">(Bash Shell Scripting for Beginners to Intermediate)</p>
+          <hr className="mt-4 border-slate-200 dark:border-slate-800" />
         </header>
 
-        <div className="space-y-6 text-sm leading-relaxed dark:text-slate-200">
+        <div className="space-y-6 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
           <section>
             <p>
-              Learn essential skills and techniques for efficiently managing
-              Solaris 11 systems with this comprehensive System Administration
-              course.
+              Shell scripting turns the commands you already type every day into reusable, reliable automation. In this
+              course you will learn Bash scripting step by step, starting with your first script and finishing with
+              real admin tools for backups, monitoring and scheduled jobs.
             </p>
             <p className="mt-3">
-              Whether you&apos;re a beginner or an experienced professional,
-              this course will equip you with the knowledge and hands-on
-              experience needed to effectively administer Solaris environments.
+              Every lesson explains the concept in simple terms, shows the script and its real output, and ends with
+              practice tasks you can run on your own Linux machine.
             </p>
           </section>
 
-          <hr className="border-slate-800" />
+          <hr className="border-slate-200 dark:border-slate-800" />
 
           <section>
-            <h2 className="text-lg font-semibold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">
-              Prerequisites
-            </h2>
-            <p className="mt-2">
-              To get the most out of this course, you should have:
-            </p>
+            <h2 className="text-gradient text-lg font-semibold">Prerequisites</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>Basic knowledge of Unix/Linux operating systems.</li>
-              <li>
-                Familiarity with command-line interfaces and system
-                administration concepts.
-              </li>
+              <li>Basic Linux command-line knowledge (navigating directories, working with files).</li>
+              <li>Access to any Linux system or VM with Bash (RHEL, Rocky, Ubuntu and similar all work).</li>
+              <li>Comfort editing files with vi, nano or any text editor.</li>
             </ul>
           </section>
 
-          <hr className="border-slate-800" />
+          <hr className="border-slate-200 dark:border-slate-800" />
 
           <section>
-            <h2 className="text-lg font-semibold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">
-              Who Should Enroll?
-            </h2>
-            <p className="mt-2">This course is ideal for:</p>
+            <h2 className="text-gradient text-lg font-semibold">Who should enroll?</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>
-                Students interested in Unix/Linux system administration careers.
-              </li>
-              <li>System administrators managing Solaris 11 environments.</li>
-              <li>
-                IT professionals looking to enhance their Solaris system
-                administration skills.
-              </li>
+              <li>Linux and Unix administrators who want to automate repetitive tasks.</li>
+              <li>Students preparing for system administration or DevOps roles.</li>
+              <li>Support engineers who need quick health-check and log-analysis scripts.</li>
             </ul>
           </section>
 
-          <hr className="border-slate-800" />
+          <hr className="border-slate-200 dark:border-slate-800" />
 
           <section>
-            <h2 className="text-lg font-semibold bg-gradient-to-r from-sky-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">
-              Course Format
-            </h2>
-            <p className="mt-2">This course includes:</p>
+            <h2 className="text-gradient text-lg font-semibold">Course format</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>
-                Concept explanations in simple Hindi with real-world examples.
-              </li>
-              <li>
-                Live terminal demos from actual Solaris environments.
-              </li>
-              <li>
-                Step-by-step labs covering services, ZFS, networking and
-                troubleshooting.
-              </li>
+              <li>Concept explanations in simple Hindi with real-world examples.</li>
+              <li>Live terminal demos showing every script and its output.</li>
+              <li>Hands-on projects: backup automation, system monitoring and cron scheduling.</li>
             </ul>
           </section>
         </div>
+
+        <CourseCurriculum course="shell" />
       </ShellLayout>
     </>
   );

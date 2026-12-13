@@ -2,22 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
-html,
-body {
-  padding: 0;
-  margin: 0;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-50;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-sky-500 ring-offset-2 ring-offset-slate-50 dark:ring-offset-slate-950;
+  }
+
+  /* Inline code inside lesson text */
+  main :not(pre) > code {
+    @apply rounded bg-slate-200/80 px-1 py-0.5 font-mono text-[0.85em] text-fuchsia-700 dark:bg-slate-800 dark:text-fuchsia-300;
+  }
+
+  ::selection {
+    @apply bg-sky-500/30;
+  }
 }
 
-body {
-  @apply bg-slate-950 text-slate-50 dark:bg-slate-950 dark:text-slate-50;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+@layer components {
+  /* Brand gradient text, readable in both themes */
+  .text-gradient {
+    @apply bg-gradient-to-r from-sky-500 via-fuchsia-500 to-emerald-500 bg-clip-text text-transparent dark:from-sky-400 dark:via-fuchsia-400 dark:to-emerald-400;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900/60 dark:shadow-slate-950/60;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:bg-sky-600 dark:text-slate-950 dark:hover:bg-sky-400;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white/70 px-5 py-2.5 text-sm font-medium text-slate-700 backdrop-blur transition hover:-translate-y-0.5 hover:border-sky-400 hover:text-sky-600 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:hover:text-sky-300;
+  }
+
+  .section-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.25em] text-sky-600 dark:text-sky-400;
+  }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Lesson content: one step larger text for easier reading.
+   Lesson pages are hand-written JSX, so these rules adjust them all at once.
+   Attribute selectors avoid clashing with Tailwind's own utility names. */
+.lesson-content [class~="text-sm"] {
+  font-size: 0.9375rem;
+  line-height: 1.75;
 }
 
-* {
-  box-sizing: border-box;
+.lesson-content [class~="text-xs"],
+.lesson-content [class~="text-[12px]"],
+.lesson-content [class~="text-[12.5px]"],
+.lesson-content [class~="text-[13px]"] {
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+/* Keep small uppercase labels (e.g. "LINUX · LESSON") at their original size. */
+.lesson-content [class~="uppercase"] {
+  font-size: 0.75rem;
+}
+
+.lesson-content h1[class*="bg-clip-text"],
+.lesson-content h1[class~="text-gradient"] {
+  line-height: 1.2;
+  padding-bottom: 0.1em;
+}
+
+.lesson-content h2[class*="bg-clip-text"],
+.lesson-content h2[class~="text-gradient"] {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

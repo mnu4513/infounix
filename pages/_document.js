@@ -1,23 +1,14 @@
 import Document, { Html, Head, Main, NextScript } from "next/document";
 
-const themeSnippet = `(function(){
-  try {
-    var s = localStorage.getItem('theme');
-    if (s) document.documentElement.setAttribute('data-theme', s);
-    else {
-      var prefers = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', prefers ? 'dark' : 'light');
-    }
-  } catch (e) {}
-})();`;
-
+// Theme (light/dark) is handled by next-themes in _app.js, which injects its
+// own script before paint to avoid a flash of the wrong theme.
 export default class MyDocument extends Document {
   render() {
     return (
-      <Html lang="en">
+      <Html lang="en" suppressHydrationWarning>
         <Head>
-          {/* run before React loads to prevent flash */}
-          <script dangerouslySetInnerHTML={{ __html: themeSnippet }} />
+          <link rel="icon" href="/images/icon.png" />
+          <meta name="theme-color" content="#0b1120" />
         </Head>
         <body>
           <Main />

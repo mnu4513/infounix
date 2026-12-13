@@ -1,14 +1,29 @@
-"use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 import { motion } from "framer-motion";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Head from "next/head";
+import { FiCompass } from "react-icons/fi";
+
+// Deterministic pseudo-random stars so server and client render the same HTML.
+const rand = (seed) => {
+  const x = Math.sin(seed * 9301 + 49297) * 233280;
+  return x - Math.floor(x);
+};
+const STARS = Array.from({ length: 45 }, (_, i) => ({
+  size: rand(i + 1) * 3 + 1,
+  top: rand(i + 101) * 100,
+  left: rand(i + 201) * 100,
+  duration: rand(i + 301) * 3 + 2,
+}));
 
 export default function NotFound() {
   const router = useRouter();
 
   return (
+    <>
+    <Head>
+      <title>Page not found | InfoUnix</title>
+    </Head>
     <div
       className="relative min-h-screen overflow-hidden
       bg-[#9fa5b4] dark:bg-[#050505]
@@ -60,34 +75,36 @@ export default function NotFound() {
         transition={{ duration: 6, repeat: Infinity }}
       />
 
-      {/* ===== FLOATING ASTRONAUT ===== */}
-      <motion.img
-        src="https://cdn-icons-png.flaticon.com/512/2026/2026502.png"
-        className="absolute w-24 md:w-36"
+      {/* ===== FLOATING COMPASS ===== */}
+      <motion.div
+        aria-hidden="true"
+        className="absolute flex h-24 w-24 items-center justify-center rounded-full bg-white/70 text-5xl text-purple-600 shadow-2xl backdrop-blur dark:bg-white/10 dark:text-sky-300 md:h-32 md:w-32 md:text-6xl"
         style={{ bottom: "15%", left: "12%" }}
         animate={{
           y: [0, -25, 0],
           rotate: [0, 6, -6, 0],
         }}
         transition={{ duration: 8, repeat: Infinity }}
-      />
+      >
+        <FiCompass />
+      </motion.div>
 
       {/* ===== STARS (VISIBLE IN BOTH THEMES) ===== */}
       <div className="absolute inset-0">
-        {[...Array(45)].map((_, i) => (
+        {STARS.map((s, i) => (
           <motion.div
             key={i}
             className="absolute rounded-full
               bg-gray-600 dark:bg-white"
             style={{
-              width: Math.random() * 3 + 1 + "px",
-              height: Math.random() * 3 + 1 + "px",
-              top: Math.random() * 100 + "%",
-              left: Math.random() * 100 + "%",
+              width: s.size + "px",
+              height: s.size + "px",
+              top: s.top + "%",
+              left: s.left + "%",
             }}
             animate={{ opacity: [0.2, 1, 0.2] }}
             transition={{
-              duration: Math.random() * 3 + 2,
+              duration: s.duration,
               repeat: Infinity,
             }}
           />
@@ -157,5 +174,6 @@ export default function NotFound() {
         </div>
       </div>
     </div>
+    </>
   );
 }

@@ -176,9 +176,9 @@ export default function UserManagementPage() {
           initial="hidden"
           animate="visible"
           variants={fadeUp(0.1)}
-          className="mb-6 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/80 shadow-lg shadow-slate-950/80"
+          className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm dark:border-slate-800 dark:bg-slate-950/80"
         >
-          {lesson.videoUrl ? (
+          {lesson.videoUrl && !lesson.videoUrl.includes("YOUR_VIDEO_ID") ? (
             <div className="aspect-video w-full">
               <iframe
                 src={lesson.videoUrl}
@@ -189,12 +189,8 @@ export default function UserManagementPage() {
               />
             </div>
           ) : (
-            <div className="flex aspect-video w-full items-center justify-center text-xs text-slate-400">
-              Add the YouTube embed URL for this lesson in{" "}
-              <code className="mx-1 rounded bg-slate-900 px-1">
-                components/linux/LinuxLessons.js
-              </code>
-              .
+            <div className="flex items-center gap-2 px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
+              <span aria-hidden="true">🎬</span> The video for this lesson is coming soon. The written guide below covers everything step by step.
             </div>
           )}
         </motion.div>

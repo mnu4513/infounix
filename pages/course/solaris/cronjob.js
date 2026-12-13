@@ -230,9 +230,9 @@ export default function CrontabAtPage() {
           initial="hidden"
           animate="visible"
           variants={fadeUp(0.05)}
-          className="mb-8 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/80 shadow-xl shadow-slate-950/80"
+          className="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm dark:border-slate-800 dark:bg-slate-950/80"
         >
-          {lesson.videoUrl ? (
+          {lesson.videoUrl && !lesson.videoUrl.includes("YOUR_VIDEO_ID") ? (
             <div className="aspect-video w-full">
               <iframe
                 src={lesson.videoUrl}
@@ -243,9 +243,8 @@ export default function CrontabAtPage() {
               />
             </div>
           ) : (
-            <div className="flex aspect-video items-center justify-center text-xs text-slate-400">
-              Add your crontab/at tutorial video URL in{" "}
-              <code>solarisLessons.js</code>.
+            <div className="flex items-center gap-2 px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
+              <span aria-hidden="true">🎬</span> The video for this lesson is coming soon. The written guide below covers everything step by step.
             </div>
           )}
         </motion.div>

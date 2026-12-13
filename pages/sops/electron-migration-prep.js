@@ -1,9 +1,15 @@
 import { motion } from "framer-motion";
+import Head from "next/head";
 import TerminalOutput from "../../components/TerminalOutput";
+import PageShell from "../../components/common/PageShell";
 
 export default function ElectronMigration() {
   return (
-    <div className="my-6 lg:max-w-5xl mx-auto px-4 text-gray-800 dark:text-gray-300 font-cambria">
+    <PageShell width="max-w-5xl">
+      <Head>
+        <title>Kernel Zone Electron Migration Preparation | SOP | InfoUnix</title>
+      </Head>
+    <div className="text-gray-800 dark:text-gray-300">
 
       {/* Header */}
       <header className="text-center mb-10">
@@ -201,5 +207,6 @@ A migration with interruption is possible for <virtual_host> from <source_hyperv
       </section>
 
     </div>
+    </PageShell>
   );
 }
